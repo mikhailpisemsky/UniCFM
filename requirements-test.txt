@@ -1,0 +1,17 @@
+# Минимальный набор зависимостей для тестов.
+#
+# Дашборду нужны streamlit, plotly и pandas, но тестам — нет: они работают
+# только с ядром (torch, numpy, scipy) и pytest. scipy обязателен: на нём
+# держится L-BFGS в src/unicfm/level2/optimizer.py.
+#
+# Важно: пакет ставится как `pip install --no-deps -e .`. Без --no-deps pip
+# подтянет базовые зависимости из pyproject.toml, то есть снова притащит
+# streamlit и plotly, и весь смысл отдельного набора пропадёт.
+#
+# В CI torch ставится отдельной командой с CPU-индекса, чтобы не качать
+# CUDA-стек на 2.5 ГБ (см. .sourcecraft/ci.yaml). Здесь torch нужен для
+# локального запуска тестов.
+numpy>=1.24
+scipy>=1.10
+torch>=2.0
+pytest>=7.4

@@ -1,0 +1,33 @@
+# 8-input parity built as a balanced XOR tree.
+# All root-to-leaf paths have the same depth, so the critical path is
+# degenerate: every path is equally long. A model that "picks" one path
+# instead of taking a true maximum has nowhere to hide here.
+.model parity8
+.inputs a0 a1 a2 a3 a4 a5 a6 a7
+.outputs p
+
+.names a0 a1 x01
+10 1
+01 1
+.names a2 a3 x23
+10 1
+01 1
+.names a4 a5 x45
+10 1
+01 1
+.names a6 a7 x67
+10 1
+01 1
+
+.names x01 x23 y0
+10 1
+01 1
+.names x45 x67 y1
+10 1
+01 1
+
+.names y0 y1 p
+10 1
+01 1
+
+.end

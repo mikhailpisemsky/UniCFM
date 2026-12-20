@@ -1,0 +1,67 @@
+# 4-bit ripple-carry adder (carry chain of depth 4).
+# Small enough to inspect by hand, deep enough to have a non-trivial critical path.
+.model adder4
+.inputs a0 a1 a2 a3 b0 b1 b2 b3 cin
+.outputs s0 s1 s2 s3 cout
+
+# ---- bit 0
+.names a0 b0 p0
+10 1
+01 1
+.names p0 cin s0
+10 1
+01 1
+.names a0 b0 g0
+11 1
+.names p0 cin t0
+11 1
+.names g0 t0 c1
+1- 1
+-1 1
+
+# ---- bit 1
+.names a1 b1 p1
+10 1
+01 1
+.names p1 c1 s1
+10 1
+01 1
+.names a1 b1 g1
+11 1
+.names p1 c1 t1
+11 1
+.names g1 t1 c2
+1- 1
+-1 1
+
+# ---- bit 2
+.names a2 b2 p2
+10 1
+01 1
+.names p2 c2 s2
+10 1
+01 1
+.names a2 b2 g2
+11 1
+.names p2 c2 t2
+11 1
+.names g2 t2 c3
+1- 1
+-1 1
+
+# ---- bit 3
+.names a3 b3 p3
+10 1
+01 1
+.names p3 c3 s3
+10 1
+01 1
+.names a3 b3 g3
+11 1
+.names p3 c3 t3
+11 1
+.names g3 t3 cout
+1- 1
+-1 1
+
+.end

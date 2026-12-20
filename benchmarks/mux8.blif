@@ -1,0 +1,75 @@
+# 8-to-1 multiplexer built from seven 2-to-1 stages; the three select inverters
+# are shared. Same family as mux4 but deeper, so it doubles as a test of
+# transfer along one dimension: a model trained on mux4 has to extrapolate the
+# select tree, not just recognise a topology.
+.model mux8
+.inputs d0 d1 d2 d3 d4 d5 d6 d7 s0 s1 s2
+.outputs y
+
+.names s0 ns0
+0 1
+.names s1 ns1
+0 1
+.names s2 ns2
+0 1
+
+# ---- stage 1 (select s0)
+.names d0 ns0 t0
+11 1
+.names d1 s0 t1
+11 1
+.names t0 t1 m0
+1- 1
+-1 1
+
+.names d2 ns0 t2
+11 1
+.names d3 s0 t3
+11 1
+.names t2 t3 m1
+1- 1
+-1 1
+
+.names d4 ns0 t4
+11 1
+.names d5 s0 t5
+11 1
+.names t4 t5 m2
+1- 1
+-1 1
+
+.names d6 ns0 t6
+11 1
+.names d7 s0 t7
+11 1
+.names t6 t7 m3
+1- 1
+-1 1
+
+# ---- stage 2 (select s1)
+.names m0 ns1 u0
+11 1
+.names m1 s1 u1
+11 1
+.names u0 u1 m01
+1- 1
+-1 1
+
+.names m2 ns1 u2
+11 1
+.names m3 s1 u3
+11 1
+.names u2 u3 m23
+1- 1
+-1 1
+
+# ---- stage 3 (select s2)
+.names m01 ns2 v0
+11 1
+.names m23 s2 v1
+11 1
+.names v0 v1 y
+1- 1
+-1 1
+
+.end

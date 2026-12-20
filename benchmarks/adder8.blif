@@ -1,0 +1,128 @@
+# 8-bit ripple-carry adder (carry chain of depth 8).
+# Same structure as adder4, twice as deep: checks how the optimizer scales
+# when the critical path is longer and more gates share it.
+.model adder8
+.inputs a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin
+.outputs s0 s1 s2 s3 s4 s5 s6 s7 cout
+
+# ---- bit 0
+.names a0 b0 p0
+10 1
+01 1
+.names p0 cin s0
+10 1
+01 1
+.names a0 b0 g0
+11 1
+.names p0 cin t0
+11 1
+.names g0 t0 c1
+1- 1
+-1 1
+
+# ---- bit 1
+.names a1 b1 p1
+10 1
+01 1
+.names p1 c1 s1
+10 1
+01 1
+.names a1 b1 g1
+11 1
+.names p1 c1 t1
+11 1
+.names g1 t1 c2
+1- 1
+-1 1
+
+# ---- bit 2
+.names a2 b2 p2
+10 1
+01 1
+.names p2 c2 s2
+10 1
+01 1
+.names a2 b2 g2
+11 1
+.names p2 c2 t2
+11 1
+.names g2 t2 c3
+1- 1
+-1 1
+
+# ---- bit 3
+.names a3 b3 p3
+10 1
+01 1
+.names p3 c3 s3
+10 1
+01 1
+.names a3 b3 g3
+11 1
+.names p3 c3 t3
+11 1
+.names g3 t3 c4
+1- 1
+-1 1
+
+# ---- bit 4
+.names a4 b4 p4
+10 1
+01 1
+.names p4 c4 s4
+10 1
+01 1
+.names a4 b4 g4
+11 1
+.names p4 c4 t4
+11 1
+.names g4 t4 c5
+1- 1
+-1 1
+
+# ---- bit 5
+.names a5 b5 p5
+10 1
+01 1
+.names p5 c5 s5
+10 1
+01 1
+.names a5 b5 g5
+11 1
+.names p5 c5 t5
+11 1
+.names g5 t5 c6
+1- 1
+-1 1
+
+# ---- bit 6
+.names a6 b6 p6
+10 1
+01 1
+.names p6 c6 s6
+10 1
+01 1
+.names a6 b6 g6
+11 1
+.names p6 c6 t6
+11 1
+.names g6 t6 c7
+1- 1
+-1 1
+
+# ---- bit 7
+.names a7 b7 p7
+10 1
+01 1
+.names p7 c7 s7
+10 1
+01 1
+.names a7 b7 g7
+11 1
+.names p7 c7 t7
+11 1
+.names g7 t7 cout
+1- 1
+-1 1
+
+.end

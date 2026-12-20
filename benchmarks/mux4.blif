@@ -1,0 +1,40 @@
+# 4-to-1 multiplexer built from three 2-to-1 multiplexers.
+# Different topology from the adders: no long carry chain, but the select
+# signal reconverges into several paths, which exercises the critical-path
+# search on a graph where depth and fanout trade off differently.
+.model mux4
+.inputs a b c d s0 s1
+.outputs y
+
+# ---- first stage: m0 = s0 ? b : a
+.names s0 ns0
+0 1
+.names a ns0 t0
+11 1
+.names b s0 t1
+11 1
+.names t0 t1 m0
+1- 1
+-1 1
+
+# ---- first stage: m1 = s0 ? d : c
+.names c ns0 t2
+11 1
+.names d s0 t3
+11 1
+.names t2 t3 m1
+1- 1
+-1 1
+
+# ---- second stage: y = s1 ? m1 : m0
+.names s1 ns1
+0 1
+.names m0 ns1 t4
+11 1
+.names m1 s1 t5
+11 1
+.names t4 t5 y
+1- 1
+-1 1
+
+.end

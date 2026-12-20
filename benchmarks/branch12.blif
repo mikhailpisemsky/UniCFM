@@ -1,0 +1,44 @@
+# Twelve-level NAND/NOR chain where every cell after the first also takes the
+# output of the cell two levels back. That makes the graph reconvergent at every
+# stage: there are two routes to each node, and which one is critical depends on
+# the sizes, not on the topology alone.
+#
+# NOR is written in the canonical BLIF form (two cubes with don't-cares and a
+# zero), because the parser recognises exactly that shape; a single "00 1" cube
+# is the same function but would be typed as generic LOGIC.
+.model branch12
+.inputs a b c
+.outputs y
+
+.names a b g0
+11 0
+.names g0 c g1
+1- 0
+-1 0
+.names g1 g0 g2
+11 0
+.names g2 g1 g3
+1- 0
+-1 0
+.names g3 g2 g4
+11 0
+.names g4 g3 g5
+1- 0
+-1 0
+.names g5 g4 g6
+11 0
+.names g6 g5 g7
+1- 0
+-1 0
+.names g7 g6 g8
+11 0
+.names g8 g7 g9
+1- 0
+-1 0
+.names g9 g8 g10
+11 0
+.names g10 g9 y
+1- 0
+-1 0
+
+.end
